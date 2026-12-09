@@ -1,10 +1,24 @@
 # INIT WARS: The Last PID
 
-A small, funny, slightly heartfelt 1990s-style UNIX arcade shooter in C and SDL2.
-You are one of the last init systems, fighting systemd's army of service units.
-Runs as an ordinary resizable window (fine under Window Maker). Everything
+[![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey.svg)](LICENSE)
+![Language: C + SDL2](https://img.shields.io/badge/language-C%20%2B%20SDL2-555555)
+![Vibe: 1990s UNIX](https://img.shields.io/badge/vibe-1990s%20UNIX-8A2BE2)
+
+**INIT WARS is a small, funny, slightly heartfelt 1990s-style UNIX arcade
+shooter** written in C and SDL2. You are one of the last init systems, fighting
+systemd's army of service units.
+
+It runs as an ordinary resizable window (fine under Window Maker). Everything
 shown in-game is simulated: the game never touches real services, processes or
 your init system.
+
+| | |
+|---|---|
+| **Play it** | [Build](#build), then `make run` · [Controls](#controls) |
+| **See it** | [Screenshots](#screenshots) · [The game](#the-game) · [Codex](#codex) |
+| **Build on it** | [Layout](#layout) · [Tests](#tests) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) |
+
+---
 
 ## Build
 
@@ -52,6 +66,8 @@ Options: `--crt` (scanline effect), `--no-audio`, `--no-save`, `--seed N`,
 The game auto-pauses when the window loses focus or is minimised; resuming is always your choice (Esc).
 
 The main menu includes a persistent achievements cabinet with eight unlocks and a Run Statistics screen. Lifetime runs, wins, kills, uptime, best score and farthest wave are tracked independently for Campaign, Endless and Boss Rush. The character-select screen also lets you switch modes with Up/Down; Left/Right still selects a character. The high-score and statistics screens use Left/Right to switch modes. Each leaderboard keeps its own top eight, stored in a separate mode file. Legacy combined score files are imported without deleting the old data.
+
+---
 
 ## Screenshots
 
@@ -154,6 +170,8 @@ The SETTINGS screen opens from the pause menu (the run stays frozen and untouche
 Characters, enemies, waves and upgrades: `src/balance.c`.
 Global constants (i-frames, delays, ability numbers): `src/balance.h`.
 
+---
+
 ## Assets and licenses
 
 There are **no external assets**. Sprites (`src/sprites.c`), the 5x7 font table
@@ -184,6 +202,8 @@ the reports with `./build/test_game --balance 30` and
 `./build/test_game --open-balance 10 0x1a2b3c4d`. All current balance numbers are
 bot-based; no human playtest has happened yet.
 
+---
+
 ## Tests
 
 * `make test`: 473,000+ headless checks (the exact count is printed at the end), including upgrade/character-select text-layout pixel regressions, 406 deterministic seeds across 32 Endless waves each, data tables, high-score and settings handling incl. hostile files,
@@ -202,3 +222,29 @@ bot-based; no human playtest has happened yet.
 ## Verification status
 
 Verification details are recorded in `ROADMAP.md` and `docs/BALANCE.md`. The source-only test suite does not require SDL2 or a display. On the 1.5.0 build the real SDL2 binary, strict SDL compile and Window Maker smoke test (27/27, under Xvfb) have been run. A human playthrough, real speakers and other window managers are still untested; do not treat a skipped graphical check as a pass.
+
+---
+
+## Contributing
+
+Bug reports, ideas, balance feedback and pull requests are welcome. Start
+with [CONTRIBUTING.md](CONTRIBUTING.md) and run `make test` before sending a
+PR.
+
+## Bugs and support
+
+- **Found a bug or have an idea?** [Open an issue](https://github.com/Reedman27/initwars/issues).
+- INIT WARS is a personal project maintained in spare time. Help is best-effort
+  and there's no support SLA.
+
+## Project status
+
+INIT WARS is actively developed. The headless test suite runs hundreds of
+thousands of checks, but no human playtest has happened yet; see
+[Verification status](#verification-status) and [ROADMAP.md](ROADMAP.md).
+
+## License and credits
+
+INIT WARS: The Last PID is dedicated to the public domain under
+[CC0 1.0](LICENSE). Code, sprites, font, sound effects and music are all
+original to this project; there are no external assets.
