@@ -31,9 +31,12 @@ exactly after removing the final `speed:` line, which is machine- and
 run-dependent. This is the repeatable evidence that the open-mode work did not
 alter Campaign balance output.
 
-Campaign keeps its ten authored waves, story scenes, and original maintenance
-breaks at waves 4, 7, and 10. Cron and the OOM killer are available to Endless
-Mode but are intentionally not inserted into the Campaign wave definitions.
+That baseline covers the original ten-wave Campaign. Since 1.6.0 the Campaign
+has 24 authored waves in four acts, with a maintenance break (+1 HP) at every
+fourth wave (`REST_WAVE` in `src/balance.h`). Cron daemons and OOM killers join
+the Campaign from Act III, units get 2.5% tougher per wave after wave 9, and the
+campaign boss has 25% more health, so the Campaign bot report no longer matches
+the ten-wave baseline. Regenerate it with `./build/test_game --balance 30`.
 
 ## Endless Mode
 
