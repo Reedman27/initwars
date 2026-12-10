@@ -1,6 +1,6 @@
 # INIT WARS: Campaign story expansion
 
-This document describes the extended ten-wave Campaign. It is a fictional arcade
+This document describes the 24-wave Campaign (1.6.0). It is a fictional arcade
 story inspired by real init and service-supervision ideas; it is not a claim about
 what any distribution will adopt.
 

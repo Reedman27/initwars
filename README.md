@@ -117,7 +117,7 @@ Endless Mode builds each wave from a growing threat budget (12 + 3 per wave, cap
 
 Boss Rush skips campaign scenes and starts with a six-choice upgrade loadout. It then runs eight boss fights; each round adds 35% of base boss health, enemy tempo rises by 4% per round (up to 50%), and each cleared round before the final fight grants an upgrade and restores up to 3 HP. In Endless and Boss Rush, ordinary upgrades cap at five stacks and special recharge caps at three. BusyBox's emergency special cooldown is 50% longer in these two modes only. Campaign's wave tables and balance path remain unchanged.
 
-The Campaign has 24 authored waves (the boss is wave 24). Cron daemons and OOM killers join from Act III; units get 2.5% tougher per wave after wave 9, the campaign boss has 25% more health, and patches now stack to five (special recharge: three) in every mode. A maintenance break (+1 HP) opens every fourth wave. Scenes run on most transitions; the migration notices (Red Hat, SUSE, Ubuntu) interrupt wave 9 while the fight is in progress. After the final boss, a new epilogue resolves the PID 1 handoff before the victory is recorded. Between waves pick one of three patches (HP, fire rate, damage, speed, special recharge). Waves 4, 7 and 10 begin with a maintenance break (+1 HP). The HUD shows HP, a labelled special-recharge bar and the boss bar; a red border flashes when you are hit, white on boss phase changes, and the boss announces each of its 4 phases.
+The Campaign has 24 authored waves (the boss is wave 24). Cron daemons and OOM killers join from Act III; units get 2.5% tougher per wave after wave 9, the campaign boss has 25% more health, and patches now stack to five (special recharge: three) in every mode. A maintenance break (+1 HP) opens every fourth wave. Scenes run on most transitions; the migration notices (Red Hat, SUSE, Ubuntu) interrupt wave 9 while the fight is in progress. After the final boss, a new epilogue resolves the PID 1 handoff before the victory is recorded. Between waves pick one of three patches (HP, fire rate, damage, speed, special recharge). The HUD shows HP, a labelled special-recharge bar and the boss bar; a red border flashes when you are hit, white on boss phase changes, and the boss announces each of its 4 phases.
 
 SysVinit's Act II weakening is announced on screen (LEGACY MODE: fire rate -17%, damage
 -10%) and a LEGACY tag stays in the HUD. He remains playable through the final fight. In the
@@ -206,7 +206,7 @@ bot-based; no human playtest has happened yet.
 
 ## Tests
 
-* `make test`: 473,000+ headless checks (the exact count is printed at the end), including upgrade/character-select text-layout pixel regressions, 406 deterministic seeds across 32 Endless waves each, data tables, high-score and settings handling incl. hostile files,
+* `make test`: 500,000+ headless checks (503,819 on 1.6.0) (the exact count is printed at the end), including upgrade/character-select text-layout pixel regressions, 406 deterministic seeds across 32 Endless waves each, data tables, high-score and settings handling incl. hostile files,
   every enemy behaviour, Campaign, Endless and Boss Rush progression, mode-separated scores and legacy score-file migration, achievement unlock conditions/persistence/screen navigation, lifetime statistics aggregation/persistence/mode tabs, specials, Restart=always, SysVinit weakening, pause/restart/quit,
   rendering of every screen, the mid-wave scene, Dinit's dependency-graph mark, the SysVinit epilogue, volume,
   boss banners, a random-input fuzz run, and full bot playthroughs of all five characters.
@@ -221,7 +221,7 @@ bot-based; no human playtest has happened yet.
 
 ## Verification status
 
-Verification details are recorded in `ROADMAP.md` and `docs/BALANCE.md`. The source-only test suite does not require SDL2 or a display. On the 1.5.0 build the real SDL2 binary, strict SDL compile and Window Maker smoke test (27/27, under Xvfb) have been run. A human playthrough, real speakers and other window managers are still untested; do not treat a skipped graphical check as a pass.
+Verification details are recorded in `ROADMAP.md` and `docs/BALANCE.md`. The source-only test suite does not require SDL2 or a display. On 1.6.0 the headless suite passes (503,819 checks, 0 failures). The real SDL2 binary, strict SDL compile and Window Maker smoke test (27/27, under Xvfb) were last run on the 1.5.0 build; they have not been re-run for 1.6.0. A human playthrough, real speakers and other window managers are still untested; do not treat a skipped graphical check as a pass.
 
 ---
 
