@@ -17,4 +17,5 @@ Record skipped checks honestly when a dependency is unavailable. Do not add
 external art, audio, fonts, or other assets without documenting their source
 and license. Keep screenshots as genuine captures of the running game.
 
-The project is dedicated under CC0-1.0; see `LICENSE`.
+The project is licensed under GPL-2.0-only; see `LICENSE`. By contributing you agree
+that your contribution is released under the same license.

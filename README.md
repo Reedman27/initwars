@@ -1,12 +1,16 @@
 # INIT WARS: The Last PID
 
-[![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey.svg)](LICENSE)
+[![License: GPL-2.0-only](https://img.shields.io/badge/license-GPL--2.0--only-blue.svg)](LICENSE)
 ![Language: C + SDL2](https://img.shields.io/badge/language-C%20%2B%20SDL2-555555)
 ![Vibe: 1990s UNIX](https://img.shields.io/badge/vibe-1990s%20UNIX-8A2BE2)
 
 **INIT WARS is a small, funny, slightly heartfelt 1990s-style UNIX arcade
 shooter** written in C and SDL2. You are one of the last init systems, fighting
 systemd's army of service units.
+
+<p align="center">
+  <a href="screenshots/04-campaign-gameplay.png"><img src="screenshots/04-campaign-gameplay.png" width="640" alt="INIT WARS campaign gameplay: runit fighting systemd's service units"></a>
+</p>
 
 It runs as an ordinary resizable window (fine under Window Maker). Everything
 shown in-game is simulated: the game never touches real services, processes or
@@ -94,6 +98,14 @@ data from bot runs in a throwaway data directory, not a human player's history.
 | **17 · Dinit introduction**<br>[<img src="screenshots/17-dinit-introduction.png" width="220" alt="Act II: The Other Session, with the dependency graph">](screenshots/17-dinit-introduction.png) | **18 · The Last Runlevel**<br>[<img src="screenshots/18-last-runlevel.png" width="220" alt="Act III scene before wave 9 (subdued palette)">](screenshots/18-last-runlevel.png) | **19 · PID 1 handoff**<br>[<img src="screenshots/19-pid1-handoff.png" width="220" alt="Dinit offers to take the first process before the final fight">](screenshots/19-pid1-handoff.png) | **20 · Epilogue: Dinit**<br>[<img src="screenshots/20-epilogue-dinit.png" width="220" alt="Post-boss epilogue, Dinit accepts PID 1">](screenshots/20-epilogue-dinit.png) |
 | **21 · Epilogue: SysVinit**<br>[<img src="screenshots/21-epilogue-sysvinit.png" width="220" alt="SysVinit's last runlevel line">](screenshots/21-epilogue-sysvinit.png) | **22 · Ending card**<br>[<img src="screenshots/22-ending-card.png" width="220" alt="Final card, all three lines typed">](screenshots/22-ending-card.png) |  |  |
 
+**Story scene previews**
+
+Four extra frames from the software renderer used by the headless test-suite (not the SDL window; see [`screenshots/README.md`](screenshots/README.md)).
+
+| | | | |
+|---|---|---|---|
+| **Dinit introduction**<br>[<img src="docs/previews/dinit-intro.png" width="220" alt="Dinit introduces itself as a session supervisor, with the dependency graph">](docs/previews/dinit-intro.png) | **Dinit handoff**<br>[<img src="docs/previews/dinit-handoff.png" width="220" alt="Dinit offers to take PID 1">](docs/previews/dinit-handoff.png) | **SysVinit handoff**<br>[<img src="docs/previews/sysvinit-handoff.png" width="220" alt="SysVinit's PID 1 handoff scene">](docs/previews/sysvinit-handoff.png) | **SysVinit exit**<br>[<img src="docs/previews/sysvinit-exit.png" width="220" alt="SysVinit's last clean shutdown">](docs/previews/sysvinit-exit.png) |
+
 ## Codex
 
 **CODEX** on the main menu (and in the pause menu) lists every enemy, init system, patch and rule with its name, stats and a plain description plus a tip. Left/Right switch tab (Units, Init Systems, Patches, Rules), Up/Down pick an entry, Esc goes back. Opened from the pause menu it leaves your run frozen.
@@ -176,7 +188,7 @@ Global constants (i-frames, delays, ability numbers): `src/balance.h`.
 
 There are **no external assets**. Sprites (`src/sprites.c`), the 5x7 font table
 (`src/font.c`), sound effects and music (synthesised in `src/audio.c`) and all
-text are original to this project. Code and art: CC0 / public domain.
+text are original to this project. Code and art: GPL-2.0-only (see [`LICENSE`](LICENSE)).
 
 Optional overrides: `sfx/<name>.wav` (shoot, hit, kill, hurt, special, wave,
 select, beep, chime, panic, pickup, warn, victory), looked up in
@@ -253,6 +265,11 @@ thousands of checks, but no human playtest has happened yet; see
 
 ## License and credits
 
-INIT WARS: The Last PID is dedicated to the public domain under
-[CC0 1.0](LICENSE). Code, sprites, font, sound effects and music are all
-original to this project; there are no external assets.
+INIT WARS: The Last PID is free software, licensed under the
+[GNU General Public License, version 2](LICENSE) (SPDX: `GPL-2.0-only`). You can
+redistribute and modify it under the terms of that license; it comes with no
+warranty. Code, sprites, font, sound effects and music are all original to this
+project; there are no external assets. Earlier releases were published under
+CC0 1.0; those copies remain available under CC0.
+
+Contributions are accepted under the same license.

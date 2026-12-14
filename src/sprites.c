@@ -1,4 +1,4 @@
-/* Original pixel art made for this project (CC0 / public domain, like the rest of the code). */
+/* Original pixel art made for this project (GPL-2.0-only, like the rest of the code). */
 #include "sprites.h"
 
 #define SPR(name, W, H, ...) \
