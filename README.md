@@ -32,11 +32,17 @@ You need a C compiler, GNU make and the SDL2 development files. Nothing else.
 
 | System | Packages |
 |---|---|
-| Void Linux | `doas xbps-install -S base-devel SDL2-devel` |
-| Debian/Ubuntu/Mint | `sudo apt install build-essential libsdl2-dev` |
 | Fedora | `sudo dnf install gcc make SDL2-devel` |
+| Debian / Ubuntu / Mint / Devuan | `sudo apt install build-essential libsdl2-dev` |
 | Arch / EndeavourOS / Manjaro | `sudo pacman -S --needed base-devel sdl2` (provides `sdl2-config`; the package ships the headers) |
+| openSUSE | `sudo zypper install gcc make SDL2-devel` |
+| Void Linux | `doas xbps-install -S base-devel SDL2-devel` |
+| Alpine | `doas apk add build-base sdl2-dev` |
+| Gentoo | `doas emerge --ask media-libs/libsdl2` (gcc and make are already in the base system) |
 | NixOS | `nix-shell -p gcc gnumake SDL2 pkg-config` |
+
+Use `sudo` or `doas`, whichever your system has. Any other distro works too: install a C compiler, GNU make and
+the SDL2 development package, then continue below.
 
 **2. Get the source, build it and try it** (no install needed)
 
