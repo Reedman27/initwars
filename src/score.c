@@ -233,10 +233,11 @@ bool settings_save(const Settings *s)
     FILE *fp = fopen(tmp, "w");
     if (!fp) return false;
     bool werr = false;
-    if (s->volume >= 0 && s->volume <= VOL_MAX) werr |= fprintf(fp, "volume %d\n", s->volume) < 0;
-    if (s->crt   == 0 || s->crt   == 1) werr |= fprintf(fp, "crt %d\n",   s->crt)   < 0;
-    if (s->music == 0 || s->music == 1) werr |= fprintf(fp, "music %d\n", s->music) < 0;
-    if (s->shake == 0 || s->shake == 1) werr |= fprintf(fp, "shake %d\n", s->shake) < 0;
+    /* Stop writing at the first failure: the stream position is indeterminate after a failed write. */
+    if (!werr && s->volume >= 0 && s->volume <= VOL_MAX) werr = fprintf(fp, "volume %d\n", s->volume) < 0;
+    if (!werr && (s->crt   == 0 || s->crt   == 1)) werr = fprintf(fp, "crt %d\n",   s->crt)   < 0;
+    if (!werr && (s->music == 0 || s->music == 1)) werr = fprintf(fp, "music %d\n", s->music) < 0;
+    if (!werr && (s->shake == 0 || s->shake == 1)) werr = fprintf(fp, "shake %d\n", s->shake) < 0;
     werr |= ferror(fp) != 0;
     if (fclose(fp) != 0 || werr) { remove(tmp); return false; }
     return rename(tmp, path) == 0;

@@ -118,10 +118,12 @@ install: all
 	install -d $(DESTDIR)$(PREFIX)/bin $(DESTDIR)$(DATADIR)
 	install -m 755 $(BUILD)/init-wars $(DESTDIR)$(PREFIX)/bin/init-wars
 	@if [ -d assets ] && [ -n "$$(ls -A assets 2>/dev/null)" ]; then cp -r assets/. $(DESTDIR)$(DATADIR)/; fi
+	@echo "Installed $(DESTDIR)$(PREFIX)/bin/init-wars"
 
 uninstall:
 	rm -f $(DESTDIR)$(PREFIX)/bin/init-wars
 	rm -rf $(DESTDIR)$(DATADIR)
+	@echo "Removed init-wars from $(DESTDIR)$(PREFIX) (your scores in ~/.local/share/init-wars are kept)"
 
 clean:
 	rm -rf $(BUILD)

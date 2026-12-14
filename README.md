@@ -18,15 +18,17 @@ your init system.
 
 | | |
 |---|---|
-| **Play it** | [Build](#build), then `make run` · [Controls](#controls) |
+| **Play it** | [Install](#install), then `make run` · [Controls](#controls) |
 | **See it** | [Screenshots](#screenshots) · [The game](#the-game) · [Codex](#codex) |
 | **Build on it** | [Layout](#layout) · [Tests](#tests) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) |
 
 ---
 
-## Build
+## Install
 
-Needs a C compiler, GNU make and the SDL2 development files. No other libraries.
+You need a C compiler, GNU make and the SDL2 development files. Nothing else.
+
+**1. Install the build tools**
 
 | System | Packages |
 |---|---|
@@ -36,8 +38,33 @@ Needs a C compiler, GNU make and the SDL2 development files. No other libraries.
 | Arch / EndeavourOS / Manjaro | `sudo pacman -S --needed base-devel sdl2` (provides `sdl2-config`; the package ships the headers) |
 | NixOS | `nix-shell -p gcc gnumake SDL2 pkg-config` |
 
+**2. Get the source, build it and try it** (no install needed)
+
 ```
-make            # builds build/init-wars
+git clone https://github.com/Reedman27/initwars.git
+cd initwars
+make
+./build/init-wars
+```
+
+**3. Install it** (optional)
+
+```
+make install PREFIX=$HOME/.local     # just for you, no root: puts init-wars in ~/.local/bin
+sudo make install                    # for everyone: /usr/local/bin (doas works too)
+init-wars --version                  # check it is on your PATH
+```
+
+Run plain `make` as yourself first, so `build/` is not left owned by root when you use `sudo make install`.
+If `init-wars` is not found after a `~/.local` install, add `~/.local/bin` to your `PATH`
+(`export PATH="$HOME/.local/bin:$PATH"` in your shell profile). Packagers can use `PREFIX=...` and `DESTDIR=...`.
+
+**Uninstall:** `make uninstall` with the same `PREFIX` you installed with. Your scores, settings and
+achievements live in `~/.local/share/init-wars/` and are left alone; delete that folder if you want them gone.
+
+**Other make targets**
+
+```
 make run        # build and run
 make test       # headless test-suite (no window or audio needed)
 make strict     # strict-core + strict-sdl: every file at -O0/-O2/-O3, gcc and clang, -Werror and extra warnings
@@ -45,7 +72,6 @@ make strict-core  # same, game logic + tests only: needs no SDL headers
 make analyze    # clang static analyzer (incl. experimental stream/security checkers) on the SDL-free core
 make sanitize   # whole headless suite (incl. random-input fuzz) under ASan + UBSan
 make smoke      # runs the real binary on a private Xvfb (+ Window Maker if installed): CLI, audio fallbacks, minimise/pause/fullscreen/close
-make install        # optional: /usr/local/bin/init-wars (run with doas/sudo if needed)  (PREFIX=... DESTDIR=... supported)
 ```
 
 Options: `--crt` (scanline effect), `--no-audio`, `--no-save`, `--seed N` (a different seed every launch by default),
@@ -233,7 +259,7 @@ bot-based; no human playtest has happened yet.
 
 ## Verification status
 
-Verification details are recorded in `ROADMAP.md` and `docs/BALANCE.md`. The source-only test suite does not require SDL2 or a display. On 1.6.0 (audit of 2026-12-14, Fedora 45, GCC 16.2, SDL 2.32) the real SDL2 binary builds with no warnings, `make strict` passes with gcc, `make test` and `make sanitize` pass (503,819 checks, 0 failures), and the CLI and audio part of `make smoke` passes (14/14, under Xvfb). Not re-run for 1.6.0: the clang half of `strict`/`analyze` (clang was not installed) and the Window Maker part of `make smoke` (needs `xdotool` and `xwininfo`; last 27/27 on 1.5.0). A human playthrough, real speakers and other window managers are still untested; do not treat a skipped graphical check as a pass.
+Verification details are recorded in `ROADMAP.md` and `docs/BALANCE.md`. The source-only test suite does not require SDL2 or a display. On 1.6.0 (audit of 2026-12-14, Fedora 45, GCC 16.2, SDL 2.32) the real SDL2 binary builds with no warnings, `make strict` passes with gcc, `make test` and `make sanitize` pass (503,819 checks, 0 failures), and the CLI and audio part of `make smoke` passes (14/14, under Xvfb). A second pass the same day in an Ubuntu 24.04 container (GCC 13.3, clang 18, SDL 2.30) passed `make strict` with both gcc and clang (core and SDL files), `make analyze`, `make test`, `make sanitize` (gcc) and the CLI and audio part of `make smoke` (14/14), and `make install` / `make uninstall` into a scratch prefix. That pass found and fixed one analyzer report in the settings writer (`src/score.c`: it kept writing after a failed write). Not run for 1.6.0: the Window Maker part of `make smoke` (needs `wmaker`, `xdotool` and `xwininfo`; last 27/27 on 1.5.0) and `make sanitize` with clang (its runtime was not installed). A human playthrough, real speakers and other window managers are still untested; do not treat a skipped graphical check as a pass.
 
 ---
 
