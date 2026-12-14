@@ -3,7 +3,7 @@
 # Window Maker session on a private virtual X server (Xvfb).
 #   make smoke
 # Prints PASS / FAIL / SKIP per check. Needs: Xvfb. Optional (all needed for the Window Maker part): wmaker, xdotool, ImageMagick (convert+import), xwininfo, xprop, bc.
-# Nothing here uses your real display, audio device, or home directory.
+# Nothing here uses your real display, audio device, or home directory (wmaker gets a throwaway HOME).
 
 BIN=${BIN:-./build/init-wars}
 TMP=$(mktemp -d /tmp/initwars-smoke-XXXXXX)
@@ -23,6 +23,7 @@ $BIN --version >/dev/null; check $? "--version exits 0"
 $BIN --help >/dev/null; check $? "--help exits 0"
 $BIN --bogus >/dev/null 2>&1; [ $? = 2 ]; check $? "unknown option exits 2"
 $BIN --windowed-size 10x10 >/dev/null 2>&1; [ $? = 2 ]; check $? "too-small --windowed-size rejected"
+$BIN --seed abc >/dev/null 2>&1; [ $? = 2 ]; check $? "non-numeric --seed rejected"
 
 # ---- X server ----
 if ! command -v Xvfb >/dev/null 2>&1; then
@@ -69,7 +70,12 @@ mkdir -p "$TMP/assets/sfx"; echo "not a wav" > "$TMP/assets/sfx/shoot.wav"
 for t in wmaker xdotool convert import xwininfo xprop bc; do
     command -v $t >/dev/null 2>&1 || { skip "$t missing: Window Maker session checks skipped"; echo "$pass passed, $fail failed"; [ $fail = 0 ]; exit $?; }
 done
-wmaker --no-dock --no-clip >"$TMP/wm.log" 2>&1 & WMPID=$!
+# Window Maker reads and writes $HOME/GNUstep (autostart, WMState) and ignores GNUSTEP_USER_ROOT, so it
+# must get a throwaway HOME and no session bus: otherwise it runs the real user's autostart and overwrites
+# their saved desktop layout when it exits.
+mkdir -p "$TMP/wmhome"
+env HOME="$TMP/wmhome" GNUSTEP_USER_ROOT="$TMP/wmhome/GNUstep" DBUS_SESSION_BUS_ADDRESS=disabled: \
+    wmaker --no-dock --no-clip >"$TMP/wm.log" 2>&1 & WMPID=$!
 sleep 4
 SDL_AUDIODRIVER=dummy "$BIN" --no-save --seed 3 >"$TMP/game.log" 2>&1 & GP=$!
 sleep 3

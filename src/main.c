@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "assets.h"
 #include "audio.h"
@@ -73,7 +74,10 @@ static void map_key(Input *in, SDL_Keycode k, bool down, bool repeat)
 int main(int argc, char **argv)
 {
     bool crt = false, want_audio = true, no_save = false;
-    uint32_t seed = (uint32_t)SDL_GetTicks() ^ 0x5eedu;
+    /* Default seed: wall clock mixed with the high-resolution counter. (SDL_GetTicks() cannot be used
+     * here: before SDL_Init it returns 0, which made every launch use the same seed.) */
+    Uint64 pc = SDL_GetPerformanceCounter();
+    uint32_t seed = (uint32_t)time(NULL) ^ (uint32_t)pc ^ (uint32_t)(pc >> 32) ^ 0x5eedu;
     int win_w = 800, win_h = 600;
 
     for (int i = 1; i < argc; i++) {
@@ -82,7 +86,12 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--crt")) crt = true;
         else if (!strcmp(argv[i], "--no-audio")) want_audio = false;
         else if (!strcmp(argv[i], "--no-save")) no_save = true;
-        else if (!strcmp(argv[i], "--seed") && i + 1 < argc) seed = (uint32_t)strtoul(argv[++i], NULL, 10);
+        else if (!strcmp(argv[i], "--seed") && i + 1 < argc) {
+            char *end;
+            unsigned long v = strtoul(argv[++i], &end, 10);
+            if (end == argv[i] || *end != '\0') { fprintf(stderr, "bad --seed (expected a number)\n"); return 2; }
+            seed = (uint32_t)v;
+        }
         else if (!strcmp(argv[i], "--windowed-size") && i + 1 < argc) {
             int w, h;
             if (sscanf(argv[++i], "%dx%d", &w, &h) == 2 && w >= LW && h >= LH && w <= 8192 && h <= 8192) { win_w = w; win_h = h; }

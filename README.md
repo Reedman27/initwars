@@ -44,7 +44,7 @@ make smoke      # runs the real binary on a private Xvfb (+ Window Maker if inst
 make install        # optional: /usr/local/bin/init-wars (run with doas/sudo if needed)  (PREFIX=... DESTDIR=... supported)
 ```
 
-Options: `--crt` (scanline effect), `--no-audio`, `--no-save`, `--seed N`,
+Options: `--crt` (scanline effect), `--no-audio`, `--no-save`, `--seed N` (a different seed every launch by default),
 `--windowed-size WxH`, `--help`.
 
 ## Controls
@@ -221,9 +221,17 @@ bot-based; no human playtest has happened yet.
 
 ## Verification status
 
-Verification details are recorded in `ROADMAP.md` and `docs/BALANCE.md`. The source-only test suite does not require SDL2 or a display. On 1.6.0 the headless suite passes (503,819 checks, 0 failures). The real SDL2 binary, strict SDL compile and Window Maker smoke test (27/27, under Xvfb) were last run on the 1.5.0 build; they have not been re-run for 1.6.0. A human playthrough, real speakers and other window managers are still untested; do not treat a skipped graphical check as a pass.
+Verification details are recorded in `ROADMAP.md` and `docs/BALANCE.md`. The source-only test suite does not require SDL2 or a display. On 1.6.0 (audit of 2026-12-14, Fedora 45, GCC 16.2, SDL 2.32) the real SDL2 binary builds with no warnings, `make strict` passes with gcc, `make test` and `make sanitize` pass (503,819 checks, 0 failures), and the CLI and audio part of `make smoke` passes (14/14, under Xvfb). Not re-run for 1.6.0: the clang half of `strict`/`analyze` (clang was not installed) and the Window Maker part of `make smoke` (needs `xdotool` and `xwininfo`; last 27/27 on 1.5.0). A human playthrough, real speakers and other window managers are still untested; do not treat a skipped graphical check as a pass.
 
 ---
+
+## Development & AI Assistance
+
+INIT WARS was developed with substantial assistance from Anthropic's Claude AI
+models, Claude Opus and Claude Sonnet 5.5.
+
+These models assisted with software architecture, implementation, debugging,
+code reviews, testing, documentation, and ongoing development.
 
 ## Contributing
 

@@ -304,3 +304,37 @@ longer current.
 - [x] systemd roams the arena in two dimensions with per-phase paths.
 - [x] Tests: codex, boss movement, 24-wave rules, story wrap limits. Version bumped to 1.6.0.
 - [ ] Not done: README screenshots are from 1.5.x; the real SDL2 binary and Window Maker smoke test were not run here (no SDL headers in the build sandbox); human playtest of difficulty across 24 waves.
+
+## Audit 2026-12-14 (1.6.0, Fedora 45)
+
+First run of the real SDL2 build since 1.5.0, on the user's machine (GCC 16.2.1, SDL 2.32, no clang).
+
+### Fixed (verified)
+- [x] **Default seed was never random.** `main.c` computed `SDL_GetTicks() ^ 0x5eed` *before* `SDL_Init`;
+      SDL2 returns 0 there, so every launch without `--seed` used seed 24301 (checked with a scratch
+      program: three launches, same value). The Endless wave queues, Restart=always rolls and patch offers
+      were therefore identical from launch to launch for identical input. Now seeded from `time()` mixed
+      with `SDL_GetPerformanceCounter()` (checked: three launches, three different values).
+- [x] **`--seed` accepted garbage.** `--seed abc` silently meant seed 0. Now rejected with exit 2; new
+      smoke check.
+- [x] **`make smoke` could damage the real desktop.** Its Window Maker step started `wmaker` with the
+      real `$HOME`: Window Maker 0.96 then runs `~/GNUstep/Library/WindowMaker/autostart` and rewrites
+      `~/GNUstep/Defaults/WMState` on exit (this happened with another project on 2026-12-13). `wmaker`
+      now gets a throwaway `HOME`, `GNUSTEP_USER_ROOT` and no session bus.
+- [x] `.gitignore` for `build/`.
+
+### Results
+| Check | Result |
+|---|---|
+| `make` clean rebuild (gcc 16.2, -O2) | 0 warnings |
+| `make strict` (gcc -O0/-O2/-O3, -Werror; clang absent) | pass |
+| `make test` | 503,819 checks, 0 failures |
+| `make sanitize` (gcc ASan+UBSan) | 503,819 checks, 0 failures, no reports |
+| `make smoke` | 14 passed, 0 failed; Window Maker part skipped (`xdotool`, `xwininfo` not installed) |
+| `make analyze` | not run (needs clang) |
+
+### Still open
+- [ ] Window Maker smoke part on 1.6.0 (`sudo dnf install xdotool xwininfo`, then `make smoke`).
+- [ ] clang half of `make strict` and `make analyze` (`sudo dnf install clang`).
+- [ ] Human playtest of the 24-wave campaign; README screenshots still show 1.5.x.
+
