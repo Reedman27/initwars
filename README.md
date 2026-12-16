@@ -1,5 +1,7 @@
 # INIT WARS: The Last PID
 
+> **If you are reading this on Forgejo, you cannot commit or do anything here, as these repositories are mirrors. Go to [https://github.com/Reedman27/initwars](https://github.com/Reedman27/initwars) instead.**
+
 [![License: GPL-2.0-only](https://img.shields.io/badge/license-GPL--2.0--only-blue.svg)](LICENSE)
 ![Language: C + SDL2](https://img.shields.io/badge/language-C%20%2B%20SDL2-555555)
 ![Vibe: 1990s UNIX](https://img.shields.io/badge/vibe-1990s%20UNIX-8A2BE2)
